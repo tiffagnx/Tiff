@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1116">
+<meta name="description" content="DeMartinville is a desktop creative studio for audio, video, motion graphics, music-video production, and AI-assisted project work.">
+<title>DeMartinville | Desktop creative studio</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d1116;
+    --bg1: #131a22;
+    --pink: #3e9cb8;
+    --accent2: #5fb4ce;
+    --text: #e9eaed;
+    --dim: #aab6c3;
+    --hairline: rgba(255,255,255,.13);
+    --ink: #04121a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 5px; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  .top, .brand, nav, .actions { display: flex; align-items: center; gap: 16px; }
+  header { border-bottom: 1px solid var(--hairline); }
+  .top { justify-content: space-between; min-height: 74px; flex-wrap: wrap; padding-block: 12px; }
+  .brand, nav a, .btn { text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
+  nav { gap: clamp(12px, 3vw, 28px); flex-wrap: wrap; }
+  nav a, .lede, .room p, .step p, .download p, details p, footer { color: var(--dim); }
+  nav a:hover, footer a:hover { color: var(--text); }
+  .hero { padding-block: clamp(56px, 9vw, 108px); background: radial-gradient(ellipse at 78% 28%, rgba(62,156,184,.15), transparent 63%); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 68px); align-items: center; }
+  .eyebrow, .number { color: var(--accent2); font: 700 .77rem/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(2.7rem, 6.4vw, 5.4rem); line-height: 1.04; letter-spacing: -.055em; margin-block: 12px 22px; }
+  h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.14; letter-spacing: -.035em; margin-block: 7px 18px; }
+  h3 { font-size: 1.16rem; line-height: 1.32; }
+  .lede { max-width: 58ch; font-size: 1.07rem; }
+  .actions { flex-wrap: wrap; margin-top: 27px; }
+  .btn { display: inline-block; padding: 9px 16px; border: 1px solid var(--hairline); border-radius: 9px; font-weight: 700; }
+  .btn:hover { background: rgba(255,255,255,.06); }
+  .btn.on { color: var(--ink); background: linear-gradient(120deg, var(--accent2), var(--pink)); border-color: transparent; }
+  .board { margin: 0; overflow: hidden; background: var(--bg1); border: 1px solid var(--hairline); border-radius: 12px; }
+  .board figcaption { padding: 14px 18px; border-top: 1px solid var(--hairline); color: var(--dim); font-size: .88rem; }
+  .board svg { width: 100%; height: auto; display: block; }
+  .section { padding-block: clamp(48px, 7vw, 86px); border-top: 1px solid var(--hairline); }
+  .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 25px; column-gap: 36px; }
+  .room { display: grid; grid-template-columns: 2.5rem 1fr; gap: 9px; padding-block: 19px; border-top: 1px solid var(--hairline); }
+  .room p, .step p, details p { margin-top: 6px; }
+  .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .step, .download { background: var(--bg1); border: 1px solid var(--hairline); border-radius: 12px; padding: 22px; }
+  .step h3 { margin-top: 8px; }
+  .download { max-width: 760px; padding: clamp(22px, 4vw, 42px); }
+  .download p + p { margin-top: 12px; }
+  details { max-width: 760px; padding: 14px 0; border-top: 1px solid var(--hairline); }
+  summary { cursor: pointer; font-weight: 650; }
+  footer { padding-block: 23px; border-top: 1px solid var(--hairline); font-size: .9rem; }
+  @media (max-width: 760px) {
+    .hero .wrap, .rooms, .workflow { grid-template-columns: 1fr; }
+    .board { max-width: 540px; }
+  }
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap top">
+    <a class="brand" href="#top"><img src="static/dm-logo.png" alt="" width="36" height="36"><strong>DeMartinville</strong></a>
+    <nav aria-label="Main navigation"><a href="#rooms">Rooms</a><a href="#workflow">Workflow</a><a href="#download">Downloads</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Desktop creative studio</p>
+        <h1 id="hero-title">From rough idea to final cut.</h1>
+        <p class="lede">Record and mix a track, plan and cut a video, composite a shot, or build a tool. Start with Tiffany in Main Chat and move into the room where the work happens.</p>
+        <div class="actions"><a class="btn on" href="#download">See download status</a><a class="btn" href="#rooms">Explore the rooms</a></div>
+      </div>
+      <figure class="board">
+        <svg viewBox="0 0 490 310" role="img" aria-label="Illustration of an audio waveform, shot sequence, and edit timeline">
+          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#273541" stroke-width="1"/></pattern></defs>
+          <rect width="490" height="310" fill="#10171f"/>
+          <rect width="490" height="310" fill="url(#grid)"/>
+          <g fill="#192733" stroke="#426477"><rect x="22" y="24" width="446" height="78" rx="7"/><rect x="22" y="120" width="134" height="78" rx="7"/><rect x="178" y="120" width="134" height="78" rx="7"/><rect x="334" y="120" width="134" height="78" rx="7"/></g>
+          <path d="M37 63h12l7-8 6 17 7-28 8 38 7-21 8 5 7-12 8 17 7-10h12l7 9 7-18 6 21 7-7h17l7-17 7 36 7-49 8 54 8-39 8 19 6-6 7 8h14l7-14 7 17 8-11 7 3h18l6-10 8 21 7-28 7 19 8-8 7 7h17l7-17 7 31 7-23 7 11h18l7-8 7 9h22" fill="none" stroke="#5fb4ce" stroke-width="2" stroke-linejoin="round"/>
+          <g fill="none" stroke="#5fb4ce" stroke-width="2"><path d="M35 180l25-24 24 16 25-31 34 39"/><circle cx="245" cy="159" r="22"/><path d="M348 180l26-26 20 14 25-26 35 38"/></g>
+          <g fill="#335d70"><rect x="22" y="223" width="140" height="17" rx="4"/><rect x="170" y="223" width="135" height="17" rx="4"/><rect x="313" y="223" width="155" height="17" rx="4"/><rect x="62" y="250" width="185" height="17" rx="4"/><rect x="253" y="250" width="142" height="17" rx="4"/><rect x="22" y="276" width="446" height="12" rx="4"/></g>
+          <path d="M274 211v83" stroke="#a7dbeb" stroke-width="2"/>
+        </svg>
+        <figcaption>Illustrated workflow · audio, shot planning, and timeline editing</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="rooms">
+    <div class="wrap">
+      <p class="eyebrow">The room lineup</p>
+      <h2>A place for each part of the work.</h2>
+      <div class="rooms">
+        <article class="room"><span class="number">01</span><div><h3>Main Chat</h3><p>Talk with Tiffany, research the web, work with files and documents, and request image or video generation. Ask for a code change in your selected project and review the result in chat.</p></div></article>
+        <article class="room"><span class="number">02</span><div><h3>DeMartin Audio Labs</h3><p>Record and edit tracks, mix with channel strips and effects, and bounce the result. Tiffany can adjust track gain, pan, mute, and solo in a connected Studio.</p></div></article>
+        <article class="room"><span class="number">03</span><div><h3>LePrince Visual Labs</h3><p>Cut footage on a timeline, trim clips, animate with keyframes, mask, apply effects, and export.</p></div></article>
+        <article class="room"><span class="number">04</span><div><h3>The Treatment</h3><p>Develop a music video from the song and concept through cast and location references, treatment, shot cards, and visual takes. Hand prepared shots to LePrince.</p></div></article>
+        <article class="room"><span class="number">05</span><div><h3>EffectCraft</h3><p>Build compositions from layers, animate properties, apply effects, and queue renders. Main Chat can inspect an open composition and use supported room controls.</p></div></article>
+        <article class="room"><span class="number">06</span><div><h3>Workspace</h3><p>Arrange live room tiles on one canvas. Focus a room while keeping the others loaded. The standalone Code interface is available as a tile.</p></div></article>
+        <article class="room"><span class="number">07</span><div><h3>Crew Room</h3><p>Assemble Tiffany, Kit, and saved agents for shared discussions or individual chats. Use Build your own to create an agent for your workflow.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow">
+    <div class="wrap">
+      <p class="eyebrow">Example workflow</p>
+      <h2>Take a track into a music video.</h2>
+      <div class="workflow">
+        <article class="step"><span class="number">01 / Track</span><h3>Build the mix</h3><p>Record or import tracks in Audio Labs, edit the takes, and bounce a mix to work from.</p></article>
+        <article class="step"><span class="number">02 / Plan</span><h3>Work out the shots</h3><p>Bring the song into The Treatment. Develop the concept and references, then work through shot cards and visual takes.</p></article>
+        <article class="step"><span class="number">03 / Finish</span><h3>Cut and composite</h3><p>Send the prepared shots to LePrince for the edit. Use EffectCraft when a shot needs a composite or motion graphics.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="download">
+        <p class="eyebrow">Desktop downloads</p>
+        <h2>Get DeMartinville.</h2>
+        <p>Public installers are being prepared. Windows and macOS download links will appear here after the release files are verified.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="questions">
+    <div class="wrap">
+      <h2 id="questions">How it works</h2>
+      <details><summary>What stays on my computer?</summary><p>The desktop app keeps its local project and chat data on your machine. Web research, browser activity, cloud models, and online media services can send relevant inputs to the services you use. Cloud features may require an account or API key and can incur provider charges.</p></details>
+      <details><summary>Can Tiffany edit a project from chat?</summary><p>Select a folder in Files and ask for the change. Main Chat can hand the job to Code. Its receipt shows the recorded outcome, including files changed and checks run when available.</p></details>
+      <details><summary>Does every room action work from chat?</summary><p>Chat uses the controls supported by the connected room. Open the relevant room for its full editing and export controls.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
