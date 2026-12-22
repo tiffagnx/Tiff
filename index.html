@@ -65,13 +65,27 @@
     .hero .wrap, .rooms, .workflow { grid-template-columns: 1fr; }
     .board { max-width: 540px; }
   }
+  .tiff-door { appearance: none; background: linear-gradient(120deg, var(--accent2), var(--pink)); color: var(--ink); border: 0; border-radius: 999px; padding: 7px 16px; font: 700 .86rem/1.2 system-ui, sans-serif; cursor: pointer; }
+  .tiff-door:hover { filter: brightness(1.08); }
+  .tiff-door:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; }
+  .tiff-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(6,10,14,.8); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .tiff-bg[hidden], .tiff-box [hidden] { display: none !important; }
+  .tiff-box { width: min(400px, 100%); background: var(--bg1); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; box-shadow: 0 24px 64px rgba(0,0,0,.65); }
+  .tiff-box h3 { color: var(--text); margin-bottom: 6px; }
+  .tiff-box p { color: var(--dim); font-size: .92rem; margin-bottom: 14px; }
+  .tiff-box label { display: block; color: var(--dim); font-size: .84rem; margin-bottom: 5px; }
+  .tiff-box input { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--text); border: 1px solid var(--hairline); border-radius: 10px; padding: 11px 12px; font: 500 16px system-ui, sans-serif; margin-bottom: 12px; }
+  .tiff-box input:focus { outline: none; border-color: var(--accent2); }
+  .tiff-err { color: #e58a8e; font-size: .86rem; margin-bottom: 10px; }
+  .tiff-box button { width: 100%; cursor: pointer; font: 600 .95rem system-ui, sans-serif; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--hairline); background: transparent; color: var(--text); margin-top: 8px; }
+  .tiff-box button.go { color: var(--ink); background: linear-gradient(120deg, var(--accent2), var(--pink)); border-color: transparent; font-weight: 700; }
 </style>
 </head>
 <body>
 <header id="top">
   <div class="wrap top">
     <a class="brand" href="#top"><img src="static/dm-logo.png" alt="" width="36" height="36"><strong>DeMartinville</strong></a>
-    <nav aria-label="Main navigation"><a href="#rooms">Rooms</a><a href="#workflow">Workflow</a><a href="#download">Downloads</a></nav>
+    <nav aria-label="Main navigation"><a href="#rooms">Rooms</a><a href="#workflow">Workflow</a><a href="#download">Downloads</a><button type="button" class="tiff-door" id="tiffDoorBtn">Tiffany</button></nav>
   </div>
 </header>
 <main>
@@ -147,5 +161,75 @@
   </section>
 </main>
 <footer><div class="wrap"><a href="#top">Back to top</a></div></footer>
+<div class="tiff-bg" id="tiffDoorBg" hidden>
+  <div class="tiff-box" role="dialog" aria-modal="true" aria-labelledby="tiffDoorTitle">
+    <h3 id="tiffDoorTitle">Tiffany's Room</h3>
+    <p id="tiffDoorText">This room is private. It opens on the owner's own devices, after sign-in.</p>
+    <form id="tiffDoorForm">
+      <label for="tiffDoorInp">Studio address</label>
+      <input id="tiffDoorInp" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="name.tailnet.ts.net">
+      <div class="tiff-err" id="tiffDoorErr" role="alert" hidden></div>
+      <button type="submit" class="go">Open the room</button>
+    </form>
+    <button type="button" id="tiffDoorHere">I'm on the studio computer</button>
+    <button type="button" id="tiffDoorCancel">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // The room itself lives on the owner's computer. This page only remembers where that is, on this device.
+  var KEY = "dmv_labs_gateway", HERE = "http://127.0.0.1:7777";
+  function $(id) { return document.getElementById(id); }
+  var bg = $("tiffDoorBg"), inp = $("tiffDoorInp"), err = $("tiffDoorErr"), text = $("tiffDoorText"), intro = text.textContent;
+
+  function clean(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    try {
+      var u = new URL(s);
+      if (u.username || u.password) return "";
+      if (u.origin === HERE || u.origin === "http://localhost:7777") return HERE;
+      return u.protocol === "https:" ? u.origin : "";   // a password never goes over plain Wi-Fi
+    } catch (_e) { return ""; }
+  }
+  function saved() { try { return clean(localStorage.getItem(KEY)); } catch (_e) { return ""; } }
+  function enter(base) {
+    try { localStorage.setItem(KEY, base); } catch (_e) {}
+    location.href = base + "/tiffany";
+  }
+  function ask(address, note) {
+    inp.value = address || ""; text.textContent = note || intro; err.hidden = true; bg.hidden = false;
+    setTimeout(function () { inp.focus(); }, 30);
+  }
+
+  // A link or QR code can fill in an address but never opens it or replaces the saved one by itself:
+  // otherwise anyone could send a link that points this button at a fake sign-in page.
+  var m = /^#labs-link=(.+)$/.exec(location.hash || "");
+  if (m) {
+    var given = ""; try { given = clean(decodeURIComponent(m[1])); } catch (_e) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    if (given) ask(given.replace("https://", ""), "This link wants to open the address below. Only continue if it is your own computer.");
+  } else if (location.hash === "#labs-setup") ask(saved().replace("https://", ""));
+
+  $("tiffDoorBtn").addEventListener("click", function (e) {
+    var known = saved();
+    if (known && !e.shiftKey) enter(known); else ask(known.replace("https://", ""));
+  });
+  $("tiffDoorHere").addEventListener("click", function () { enter(HERE); });
+  $("tiffDoorCancel").addEventListener("click", function () { bg.hidden = true; });
+  bg.addEventListener("click", function (e) { if (e.target === bg) bg.hidden = true; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") bg.hidden = true; });
+  $("tiffDoorForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var base = clean(inp.value);
+    if (base) { bg.hidden = true; enter(base); return; }
+    err.textContent = "That address won't work. It needs to be the secure (https) address of the studio computer.";
+    err.hidden = false;
+  });
+})();
+</script>
 </body>
 </html>
