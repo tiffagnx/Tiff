@@ -2,233 +2,145 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1116">
-<meta name="description" content="DeMartinville is a desktop creative studio for audio, video, motion graphics, music-video production, and AI-assisted project work.">
-<title>DeMartinville | Desktop creative studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060709">
+<meta name="description" content="Tiffany, the DeMartinville agent.">
+<meta name="referrer" content="no-referrer">
+<title>Tiffany</title>
+<link rel="icon" href="static/dm-logo.png">
 <style>
-  :root {
-    color-scheme: dark;
-    --bg: #0d1116;
-    --bg1: #131a22;
-    --pink: #3e9cb8;
-    --accent2: #5fb4ce;
-    --text: #e9eaed;
-    --dim: #aab6c3;
-    --hairline: rgba(255,255,255,.13);
-    --ink: #04121a;
+  :root { color-scheme: dark; --bg: #060709; --bg1: #131a22; --pink: #3e9cb8; --accent2: #5fb4ce; --text: #e9eaed; --dim: #aab6c3; --hairline: rgba(255,255,255,.14); --ink: #04121a; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; overflow-x: hidden; }
+  #her { position: fixed; inset: 0; overflow: hidden; }
+  #her img, #her video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  #her::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #060709 4%, rgba(6,7,9,.86) 26%, rgba(6,7,9,.1) 58%, rgba(6,7,9,.35) 100%); }
+  main { position: relative; min-height: 100%; min-height: 100dvh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 24px 18px calc(26px + env(safe-area-inset-bottom)); }
+  .panel { width: min(440px, 100%); display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; }
+  p { color: var(--dim); }
+  button { min-height: 52px; width: 100%; border-radius: 26px; border: 1px solid var(--hairline); background: rgba(19,26,34,.72); color: var(--text); font: 600 16px/1.2 system-ui, sans-serif; padding: 12px 20px; cursor: pointer; }
+  button.go { border-color: transparent; color: var(--ink); background: linear-gradient(120deg, var(--accent2), var(--pink)); font-weight: 700; }
+  button.quiet { min-height: 44px; border: 0; background: none; color: var(--dim); font-weight: 500; font-size: 14.5px; }
+  button:hover { filter: brightness(1.1); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+  form { display: flex; flex-direction: column; gap: 12px; }
+  label { color: var(--dim); font-size: 14px; }
+  input { width: 100%; min-height: 52px; border-radius: 16px; border: 1px solid var(--hairline); background: rgba(6,7,9,.85); color: var(--text); font: 500 16px system-ui, sans-serif; padding: 12px 16px; margin-top: 6px; }
+  .err { color: #f0a0a4; font-size: 14.5px; }
+  @media (min-width: 900px) {
+    #her { right: 44%; }
+    #her::after { background: linear-gradient(90deg, transparent 55%, #060709 100%); }
+    main { align-items: flex-end; justify-content: center; padding: 40px max(7vw, 48px); }
+    .panel { width: min(420px, 38vw); }
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
-  a { color: inherit; }
-  a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 5px; }
-  .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-  .top, .brand, nav, .actions { display: flex; align-items: center; gap: 16px; }
-  header { border-bottom: 1px solid var(--hairline); }
-  .top { justify-content: space-between; min-height: 74px; flex-wrap: wrap; padding-block: 12px; }
-  .brand, nav a, .btn { text-decoration: none; }
-  .brand img { width: 36px; height: 36px; }
-  nav { gap: clamp(12px, 3vw, 28px); flex-wrap: wrap; }
-  nav a, .lede, .room p, .step p, .download p, details p, footer { color: var(--dim); }
-  nav a:hover, footer a:hover { color: var(--text); }
-  .hero { padding-block: clamp(56px, 9vw, 108px); background: radial-gradient(ellipse at 78% 28%, rgba(62,156,184,.15), transparent 63%); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 68px); align-items: center; }
-  .eyebrow, .number { color: var(--accent2); font: 700 .77rem/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
-  h1, h2, h3, p { margin: 0; }
-  h1 { font-size: clamp(2.7rem, 6.4vw, 5.4rem); line-height: 1.04; letter-spacing: -.055em; margin-block: 12px 22px; }
-  h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.14; letter-spacing: -.035em; margin-block: 7px 18px; }
-  h3 { font-size: 1.16rem; line-height: 1.32; }
-  .lede { max-width: 58ch; font-size: 1.07rem; }
-  .actions { flex-wrap: wrap; margin-top: 27px; }
-  .btn { display: inline-block; padding: 9px 16px; border: 1px solid var(--hairline); border-radius: 9px; font-weight: 700; }
-  .btn:hover { background: rgba(255,255,255,.06); }
-  .btn.on { color: var(--ink); background: linear-gradient(120deg, var(--accent2), var(--pink)); border-color: transparent; }
-  .board { margin: 0; overflow: hidden; background: var(--bg1); border: 1px solid var(--hairline); border-radius: 12px; }
-  .board figcaption { padding: 14px 18px; border-top: 1px solid var(--hairline); color: var(--dim); font-size: .88rem; }
-  .board svg { width: 100%; height: auto; display: block; }
-  .section { padding-block: clamp(48px, 7vw, 86px); border-top: 1px solid var(--hairline); }
-  .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 25px; column-gap: 36px; }
-  .room { display: grid; grid-template-columns: 2.5rem 1fr; gap: 9px; padding-block: 19px; border-top: 1px solid var(--hairline); }
-  .room-shot { margin: 14px 0 0; }
-  .room-shot a { display: block; border: 1px solid var(--hairline); border-radius: 9px; overflow: hidden; }
-  .room-shot img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: var(--bg1); }
-  .room p, .step p, details p { margin-top: 6px; }
-  .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-  .step, .download { background: var(--bg1); border: 1px solid var(--hairline); border-radius: 12px; padding: 22px; }
-  .step h3 { margin-top: 8px; }
-  .download { max-width: 760px; padding: clamp(22px, 4vw, 42px); }
-  .download p + p { margin-top: 12px; }
-  details { max-width: 760px; padding: 14px 0; border-top: 1px solid var(--hairline); }
-  summary { cursor: pointer; font-weight: 650; }
-  footer { padding-block: 23px; border-top: 1px solid var(--hairline); font-size: .9rem; }
-  @media (max-width: 760px) {
-    .hero .wrap, .rooms, .workflow { grid-template-columns: 1fr; }
-    .board { max-width: 540px; }
-  }
-  .tiff-door { appearance: none; background: linear-gradient(120deg, var(--accent2), var(--pink)); color: var(--ink); border: 0; border-radius: 999px; padding: 7px 16px; font: 700 .86rem/1.2 system-ui, sans-serif; cursor: pointer; }
-  .tiff-door:hover { filter: brightness(1.08); }
-  .tiff-door:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; }
-  .tiff-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(6,10,14,.8); display: flex; align-items: center; justify-content: center; padding: 18px; }
-  .tiff-bg[hidden], .tiff-box [hidden] { display: none !important; }
-  .tiff-box { width: min(400px, 100%); background: var(--bg1); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; box-shadow: 0 24px 64px rgba(0,0,0,.65); }
-  .tiff-box h3 { color: var(--text); margin-bottom: 6px; }
-  .tiff-box p { color: var(--dim); font-size: .92rem; margin-bottom: 14px; }
-  .tiff-box label { display: block; color: var(--dim); font-size: .84rem; margin-bottom: 5px; }
-  .tiff-box input { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--text); border: 1px solid var(--hairline); border-radius: 10px; padding: 11px 12px; font: 500 16px system-ui, sans-serif; margin-bottom: 12px; }
-  .tiff-box input:focus { outline: none; border-color: var(--accent2); }
-  .tiff-err { color: #e58a8e; font-size: .86rem; margin-bottom: 10px; }
-  .tiff-box button { width: 100%; cursor: pointer; font: 600 .95rem system-ui, sans-serif; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--hairline); background: transparent; color: var(--text); margin-top: 8px; }
-  .tiff-box button.go { color: var(--ink); background: linear-gradient(120deg, var(--accent2), var(--pink)); border-color: transparent; font-weight: 700; }
 </style>
 </head>
 <body>
-<header id="top">
-  <div class="wrap top">
-    <a class="brand" href="#top"><img src="static/dm-logo.png" alt="" width="36" height="36"><strong>DeMartinville</strong></a>
-    <nav aria-label="Main navigation"><a href="#rooms">Rooms</a><a href="#workflow">Workflow</a><a href="#download">Downloads</a><button type="button" class="tiff-door" id="tiffDoorBtn">Tiffany</button></nav>
-  </div>
-</header>
+<div id="her" aria-hidden="true">
+  <img src="static/tiffany-room.jpg" alt="">
+  <video muted loop playsinline autoplay poster="static/tiffany-room.jpg">
+    <source src="static/tiffany-room.webm" type="video/webm"><source src="static/tiffany-room.mp4" type="video/mp4">
+  </video>
+</div>
 <main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Desktop creative studio</p>
-        <h1 id="hero-title">From rough idea to final cut.</h1>
-        <p class="lede">Record and mix a track, plan and cut a video, composite a shot, or build a tool. Start with Tiffany in Main Chat and move into the room where the work happens.</p>
-        <div class="actions"><a class="btn on" href="#download">Download DeMartinville</a><a class="btn" href="#rooms">Explore the rooms</a></div>
-      </div>
-      <figure class="board">
-        <svg viewBox="0 0 490 310" role="img" aria-label="Illustration of an audio waveform, shot sequence, and edit timeline">
-          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#273541" stroke-width="1"/></pattern></defs>
-          <rect width="490" height="310" fill="#10171f"/>
-          <rect width="490" height="310" fill="url(#grid)"/>
-          <g fill="#192733" stroke="#426477"><rect x="22" y="24" width="446" height="78" rx="7"/><rect x="22" y="120" width="134" height="78" rx="7"/><rect x="178" y="120" width="134" height="78" rx="7"/><rect x="334" y="120" width="134" height="78" rx="7"/></g>
-          <path d="M37 63h12l7-8 6 17 7-28 8 38 7-21 8 5 7-12 8 17 7-10h12l7 9 7-18 6 21 7-7h17l7-17 7 36 7-49 8 54 8-39 8 19 6-6 7 8h14l7-14 7 17 8-11 7 3h18l6-10 8 21 7-28 7 19 8-8 7 7h17l7-17 7 31 7-23 7 11h18l7-8 7 9h22" fill="none" stroke="#5fb4ce" stroke-width="2" stroke-linejoin="round"/>
-          <g fill="none" stroke="#5fb4ce" stroke-width="2"><path d="M35 180l25-24 24 16 25-31 34 39"/><circle cx="245" cy="159" r="22"/><path d="M348 180l26-26 20 14 25-26 35 38"/></g>
-          <g fill="#335d70"><rect x="22" y="223" width="140" height="17" rx="4"/><rect x="170" y="223" width="135" height="17" rx="4"/><rect x="313" y="223" width="155" height="17" rx="4"/><rect x="62" y="250" width="185" height="17" rx="4"/><rect x="253" y="250" width="142" height="17" rx="4"/><rect x="22" y="276" width="446" height="12" rx="4"/></g>
-          <path d="M274 211v83" stroke="#a7dbeb" stroke-width="2"/>
-        </svg>
-        <figcaption>Illustrated workflow · audio, shot planning, and timeline editing</figcaption>
-      </figure>
-    </div>
+  <section class="panel" id="home">
+    <h1>Tiffany</h1>
+    <p id="state" role="status">Private. Sign-in required.</p>
+    <button type="button" class="go" id="talk">Talk to Tiffany</button>
+    <button type="button" class="quiet" id="change" hidden>Change studio address</button>
   </section>
-
-  <section class="section" id="rooms">
-    <div class="wrap">
-      <p class="eyebrow">The room lineup</p>
-      <h2>A place for each part of the work.</h2>
-      <div class="rooms">
-        <article class="room"><span class="number">01</span><div><h3>Main Chat</h3><p>Talk with Tiffany, research the web, work with files and documents, and request image or video generation. Ask for a code change in your selected project and review the result in chat.</p><figure class="room-shot"><a href="static/shots/room-main-chat.jpg"><img src="static/shots/room-main-chat.jpg" alt="Main Chat home with the room rail and Tiffany composer" loading="lazy" decoding="async"></a></figure></div></article>
-        <article class="room"><span class="number">02</span><div><h3>DeMartin Audio Labs</h3><p>Record and edit tracks, mix with channel strips and effects, and bounce the result. Tiffany can adjust track gain, pan, mute, and solo in a connected Studio.</p><figure class="room-shot"><a href="static/shots/room-audio-labs.jpg"><img src="static/shots/room-audio-labs.jpg" alt="Audio Labs session start screen and timeline controls" loading="lazy" decoding="async"></a></figure></div></article>
-        <article class="room"><span class="number">03</span><div><h3>LePrince Visual Labs</h3><p>Cut footage on a timeline, trim clips, animate with keyframes, mask, apply effects, and export.</p><figure class="room-shot"><a href="static/shots/room-visual-labs.jpg"><img src="static/shots/room-visual-labs.jpg" alt="LePrince editor with program monitor, media bin and timeline" loading="lazy" decoding="async"></a></figure></div></article>
-        <article class="room"><span class="number">04</span><div><h3>The Treatment</h3><p>Develop a music video from the song and concept through cast and location references, treatment, shot cards, and visual takes. Hand prepared shots to LePrince.</p><figure class="room-shot"><a href="static/shots/room-treatment.jpg"><img src="static/shots/room-treatment.jpg" alt="The Treatment with cast and locations, a treatment panel and storyboard" loading="lazy" decoding="async"></a></figure></div></article>
-        <article class="room"><span class="number">05</span><div><h3>EffectCraft</h3><p>Build compositions from layers, animate properties, apply effects, and queue renders. Main Chat can inspect an open composition and use supported room controls.</p><figure class="room-shot"><a href="static/shots/room-effectcraft.jpg"><img src="static/shots/room-effectcraft.jpg" alt="EffectCraft home with project and composition controls" loading="lazy" decoding="async"></a></figure></div></article>
-        <article class="room"><span class="number">06</span><div><h3>Workspace</h3><p>Arrange live room tiles on one canvas. Focus a room while keeping the others loaded. The standalone Code interface is available as a tile.</p><figure class="room-shot"><a href="static/shots/room-workspace.jpg"><img src="static/shots/room-workspace.jpg" alt="Workspace showing Audio Labs, LePrince and The Treatment side by side" loading="lazy" decoding="async"></a></figure></div></article>
-        <article class="room"><span class="number">07</span><div><h3>Crew Room</h3><p>Assemble Tiffany, Kit, and saved agents for shared discussions or individual chats. Use Build your own to create an agent for your workflow.</p><figure class="room-shot"><a href="static/shots/room-crew-room.jpg"><img src="static/shots/room-crew-room.jpg" alt="Crew Room with Tiffany and Kit ready for a shared conversation" loading="lazy" decoding="async"></a></figure></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="workflow">
-    <div class="wrap">
-      <p class="eyebrow">Example workflow</p>
-      <h2>Take a track into a music video.</h2>
-      <div class="workflow">
-        <article class="step"><span class="number">01 / Track</span><h3>Build the mix</h3><p>Record or import tracks in Audio Labs, edit the takes, and bounce a mix to work from.</p></article>
-        <article class="step"><span class="number">02 / Plan</span><h3>Work out the shots</h3><p>Bring the song into The Treatment. Develop the concept and references, then work through shot cards and visual takes.</p></article>
-        <article class="step"><span class="number">03 / Finish</span><h3>Cut and composite</h3><p>Send the prepared shots to LePrince for the edit. Use EffectCraft when a shot needs a composite or motion graphics.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="download">
-    <div class="wrap">
-      <div class="download">
-        <p class="eyebrow">Desktop downloads</p>
-        <h2>Get DeMartinville.</h2>
-        <p>Download DeMartinville v4.6.0 for Windows. Extract the ZIP, then double-click <strong>START HERE.bat</strong>.</p><div class="actions"><a class="btn on" href="https://github.com/tiffagnx/Tiff/releases/download/v4.6.0/DeMartinville-4.6.0-Treatment-Windows.zip">Download for Windows</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="questions">
-    <div class="wrap">
-      <h2 id="questions">How it works</h2>
-      <details><summary>What stays on my computer?</summary><p>The desktop app keeps its local project and chat data on your machine. Web research, browser activity, cloud models, and online media services can send relevant inputs to the services you use. Cloud features may require an account or API key and can incur provider charges.</p></details>
-      <details><summary>Can Tiffany edit a project from chat?</summary><p>Select a folder in Files and ask for the change. Main Chat can hand the job to Code. Its receipt shows the recorded outcome, including files changed and checks run when available.</p></details>
-      <details><summary>Does every room action work from chat?</summary><p>Chat uses the controls supported by the connected room. Open the relevant room for its full editing and export controls.</p></details>
-    </div>
+  <section class="panel" id="setup" hidden>
+    <h1>Set up this device</h1>
+    <p id="how"></p>
+    <button type="button" class="go" id="here">Open on this computer</button>
+    <form id="form">
+      <label>Studio address
+        <input id="address" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="name.tailnet.ts.net">
+      </label>
+      <div class="err" id="err" role="alert" hidden></div>
+      <button type="submit" id="open">Open the room</button>
+    </form>
+    <button type="button" class="quiet" id="back">Back</button>
   </section>
 </main>
-<footer><div class="wrap"><a href="#top">Back to top</a></div></footer>
-<div class="tiff-bg" id="tiffDoorBg" hidden>
-  <div class="tiff-box" role="dialog" aria-modal="true" aria-labelledby="tiffDoorTitle">
-    <h3 id="tiffDoorTitle">Tiffany's Room</h3>
-    <p id="tiffDoorText">This room is private. It opens on the owner's own devices, after sign-in.</p>
-    <form id="tiffDoorForm">
-      <label for="tiffDoorInp">Studio address</label>
-      <input id="tiffDoorInp" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="name.tailnet.ts.net">
-      <div class="tiff-err" id="tiffDoorErr" role="alert" hidden></div>
-      <button type="submit" class="go">Open the room</button>
-    </form>
-    <button type="button" id="tiffDoorHere">I'm on the studio computer</button>
-    <button type="button" id="tiffDoorCancel">Close</button>
-  </div>
-</div>
-
+<noscript><p style="position:relative;padding:20px">Turn on JavaScript to reach Tiffany.</p></noscript>
 <script>
 (function () {
   "use strict";
-  // The room itself lives on the owner's computer. This page only remembers where that is, on this device.
-  var KEY = "dmv_labs_gateway", HERE = "http://127.0.0.1:7777";
+  // Tiffany runs on the owner's computer, behind his private network, his sign-in and his approval of
+  // each device. This page holds nothing private: it only remembers, on this device, where to go.
+  var KEY = "dmv_labs_gateway", WENT = "dmv_went", HERE = "http://127.0.0.1:7777";
+  var PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
   function $(id) { return document.getElementById(id); }
-  var bg = $("tiffDoorBg"), inp = $("tiffDoorInp"), err = $("tiffDoorErr"), text = $("tiffDoorText"), intro = text.textContent;
-
   function clean(raw) {
     var s = String(raw || "").trim();
     if (!s) return "";
-    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s) || /^[^\/]+:\d+(\/|$)/.test(s)) s = "https://" + s;
     try {
       var u = new URL(s);
       if (u.username || u.password) return "";
       if (u.origin === HERE || u.origin === "http://localhost:7777") return HERE;
-      return u.protocol === "https:" ? u.origin : "";   // a password never goes over plain Wi-Fi
+      return u.protocol === "https:" && u.hostname.indexOf(".") > 0 ? u.origin : "";   // a password never goes over plain http
     } catch (_e) { return ""; }
   }
-  function saved() { try { return clean(localStorage.getItem(KEY)); } catch (_e) { return ""; } }
+  function get(store, key) { try { return window[store].getItem(key) || ""; } catch (_e) { return ""; } }
+  function put(store, key, value) { try { window[store].setItem(key, value); } catch (_e) {} }
+  function saved() { return clean(get("localStorage", KEY)); }
+  function bare(base) { return base.replace(/^https:\/\//, ""); }
+
+  var slow = 0;
   function enter(base) {
-    try { localStorage.setItem(KEY, base); } catch (_e) {}
+    put("localStorage", KEY, base); put("sessionStorage", WENT, "1");
+    $("setup").hidden = true; $("home").hidden = false; $("change").hidden = false;
+    $("state").textContent = "Opening her room…";
+    clearTimeout(slow);
+    slow = setTimeout(stuck, 9000);
     location.href = base + "/tiffany";
   }
-  function ask(address, note) {
-    inp.value = address || ""; text.textContent = note || intro; err.hidden = true; bg.hidden = false;
-    setTimeout(function () { inp.focus(); }, 30);
+  function stuck() {
+    $("state").textContent = saved() === HERE ? "If she didn't open, start DeMartinville on this computer and try again."
+      : "If she didn't open, check that Tailscale is on and the studio computer is awake.";
+  }
+  function setup(address, note) {
+    $("home").hidden = true; $("setup").hidden = false; $("err").hidden = true;
+    $("here").hidden = PHONE || !!note;
+    $("open").className = PHONE || note ? "go" : "";
+    $("how").textContent = note || (PHONE ? "Turn on Tailscale on this phone, then enter the studio computer's address. You only do this once."
+      : "On the studio computer, just open it. On another computer, enter the studio address.");
+    $("address").value = address || "";
   }
 
-  // A link or QR code can fill in an address but never opens it or replaces the saved one by itself:
-  // otherwise anyone could send a link that points this button at a fake sign-in page.
-  var m = /^#labs-link=(.+)$/.exec(location.hash || "");
-  if (m) {
-    var given = ""; try { given = clean(decodeURIComponent(m[1])); } catch (_e) {}
+  // A link or QR code can fill in an address, but it never opens it or replaces the saved one by itself.
+  // Otherwise anyone could send a link that points this page at a fake sign-in.
+  var link = /^#labs-link=(.+)$/.exec(location.hash || ""), given = "";
+  if (link) {
+    try { given = clean(decodeURIComponent(link[1])); } catch (_e) {}
     history.replaceState(null, "", location.pathname + location.search);
-    if (given) ask(given.replace("https://", ""), "This link wants to open the address below. Only continue if it is your own computer.");
-  } else if (location.hash === "#labs-setup") ask(saved().replace("https://", ""));
+  }
+  var known = saved();
+  if (given && given !== known) setup(bare(given), "This link wants to open the address below. Continue only if it's your own computer.");
+  else if (known) {
+    $("change").hidden = false;
+    if (get("sessionStorage", WENT)) stuck();      // he came back from the room, or it never loaded: don't bounce him again
+    else enter(known);
+  }
 
-  $("tiffDoorBtn").addEventListener("click", function (e) {
-    var known = saved();
-    if (known && !e.shiftKey) enter(known); else ask(known.replace("https://", ""));
-  });
-  $("tiffDoorHere").addEventListener("click", function () { enter(HERE); });
-  $("tiffDoorCancel").addEventListener("click", function () { bg.hidden = true; });
-  bg.addEventListener("click", function (e) { if (e.target === bg) bg.hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") bg.hidden = true; });
-  $("tiffDoorForm").addEventListener("submit", function (e) {
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { clearTimeout(slow); stuck(); } });
+  $("talk").addEventListener("click", function () { var k = saved(); if (k) enter(k); else setup(); });
+  $("change").addEventListener("click", function () { setup(saved() === HERE ? "" : bare(saved())); });
+  $("back").addEventListener("click", function () { $("setup").hidden = true; $("home").hidden = false; });
+  $("here").addEventListener("click", function () { enter(HERE); });
+  $("form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var base = clean(inp.value);
-    if (base) { bg.hidden = true; enter(base); return; }
-    err.textContent = "That address won't work. It needs to be the secure (https) address of the studio computer.";
-    err.hidden = false;
+    var base = clean($("address").value);
+    if (base) return enter(base);
+    $("err").textContent = $("address").value.trim() ? "That address won't work. It should look like name.tailnet.ts.net." : "Enter the studio address first.";
+    $("err").hidden = false; $("address").focus();
   });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector("video").remove();
 })();
 </script>
 </body>
