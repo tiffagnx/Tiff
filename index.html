@@ -25,11 +25,7 @@
   button.go { border-color: transparent; color: var(--ink); background: linear-gradient(120deg, var(--accent2), var(--pink)); font-weight: 700; }
   button.quiet { min-height: 44px; border: 0; background: none; color: var(--dim); font-weight: 500; font-size: 14.5px; }
   button:hover { filter: brightness(1.1); }
-  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
-  form { display: flex; flex-direction: column; gap: 12px; }
-  label { color: var(--dim); font-size: 14px; }
-  input { width: 100%; min-height: 52px; border-radius: 16px; border: 1px solid var(--hairline); background: rgba(6,7,9,.85); color: var(--text); font: 500 16px system-ui, sans-serif; padding: 12px 16px; margin-top: 6px; }
-  .err { color: #f0a0a4; font-size: 14.5px; }
+  button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
   @media (min-width: 900px) {
     #her { right: 44%; }
     #her::after { background: linear-gradient(90deg, transparent 55%, #060709 100%); }
@@ -46,100 +42,52 @@
   </video>
 </div>
 <main>
-  <section class="panel" id="home">
+  <section class="panel">
     <h1>Tiffany</h1>
-    <p id="state" role="status">Private. Sign-in required.</p>
+    <p id="state" role="status">Opening her room…</p>
     <button type="button" class="go" id="talk">Talk to Tiffany</button>
-    <button type="button" class="quiet" id="change" hidden>Change studio address</button>
-  </section>
-  <section class="panel" id="setup" hidden>
-    <h1>Set up this device</h1>
-    <p id="how"></p>
-    <button type="button" class="go" id="here">Open on this computer</button>
-    <form id="form">
-      <label>Studio address
-        <input id="address" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="name.tailnet.ts.net">
-      </label>
-      <div class="err" id="err" role="alert" hidden></div>
-      <button type="submit" id="open">Open the room</button>
-    </form>
-    <button type="button" class="quiet" id="back">Back</button>
+    <button type="button" class="quiet" id="other" hidden></button>
   </section>
 </main>
 <noscript><p style="position:relative;padding:20px">Turn on JavaScript to reach Tiffany.</p></noscript>
 <script>
 (function () {
   "use strict";
-  // Tiffany runs on the owner's computer, behind his private network, his sign-in and his approval of
-  // each device. This page holds nothing private: it only remembers, on this device, where to go.
-  var KEY = "dmv_labs_gateway", WENT = "dmv_went", HERE = "http://127.0.0.1:7777";
+  // Tiffany runs on the owner's computer. The address below only answers inside his private network, and the computer
+  // decides who gets in. Both places are written here and nowhere else: no link, form or saved value can change where
+  // this page goes, so nobody can point it at a fake sign-in.
+  var ROOM = "https://looneybin.taila3a2d6.ts.net/tiffany", HERE = "http://127.0.0.1:7777/tiffany", KEY = "dmv_open_here";
   var PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
   function $(id) { return document.getElementById(id); }
-  function clean(raw) {
-    var s = String(raw || "").trim();
-    if (!s) return "";
-    if (!/^[a-z][a-z0-9+.-]*:/i.test(s) || /^[^\/]+:\d+(\/|$)/.test(s)) s = "https://" + s;
-    try {
-      var u = new URL(s);
-      if (u.username || u.password) return "";
-      if (u.origin === HERE || u.origin === "http://localhost:7777") return HERE;
-      return u.protocol === "https:" && u.hostname.indexOf(".") > 0 ? u.origin : "";   // a password never goes over plain http
-    } catch (_e) { return ""; }
-  }
-  function get(store, key) { try { return window[store].getItem(key) || ""; } catch (_e) { return ""; } }
-  function put(store, key, value) { try { window[store].setItem(key, value); } catch (_e) {} }
-  function saved() { return clean(get("localStorage", KEY)); }
-  function bare(base) { return base.replace(/^https:\/\//, ""); }
+  function here() { try { return !PHONE && localStorage.getItem(KEY) === "1"; } catch (_e) { return false; } }
+  function keep(on) { try { localStorage.removeItem("dmv_labs_gateway"); if (!PHONE) localStorage.setItem(KEY, on ? "1" : "0"); } catch (_e) {} }
+  function chosen() { try { return PHONE || localStorage.getItem(KEY) !== null; } catch (_e) { return PHONE; } }
 
   var slow = 0;
-  function enter(base) {
-    put("localStorage", KEY, base); put("sessionStorage", WENT, "1");
-    $("setup").hidden = true; $("home").hidden = false; $("change").hidden = false;
-    $("state").textContent = "Opening her room…";
+  function open(local) {
+    keep(local); $("state").textContent = "Opening her room…";
+    clearTimeout(slow); slow = setTimeout(waiting, 7000);
+    location.href = local ? HERE : ROOM;
+  }
+  function waiting() {
     clearTimeout(slow);
-    slow = setTimeout(stuck, 9000);
-    location.href = base + "/tiffany";
+    $("state").textContent = here() ? "If she didn't open, start DeMartinville on this computer, then tap the button."
+      : "If she didn't open, turn Tailscale on, then tap the button.";
   }
-  function stuck() {
-    $("state").textContent = saved() === HERE ? "If she didn't open, start DeMartinville on this computer and try again."
-      : "If she didn't open, check that Tailscale is on and the studio computer is awake.";
+  $("talk").addEventListener("click", function () { open(chosen() ? here() : true); });
+  $("other").addEventListener("click", function () { open($("other").dataset.local === "1"); });
+  if (!PHONE) {      // a computer: the studio one opens itself, any other goes through the private network
+    var o = $("other"), local = !chosen() || here();
+    o.hidden = false; o.dataset.local = local ? "0" : "1";
+    o.textContent = local ? "I'm on another computer" : "I'm on the studio computer";
+    $("talk").textContent = local ? "Open on the studio computer" : "Talk to Tiffany";
   }
-  function setup(address, note) {
-    $("home").hidden = true; $("setup").hidden = false; $("err").hidden = true;
-    $("here").hidden = PHONE || !!note;
-    $("open").className = PHONE || note ? "go" : "";
-    $("how").textContent = note || (PHONE ? "Turn on Tailscale on this phone, then enter the studio computer's address. You only do this once."
-      : "On the studio computer, just open it. On another computer, enter the studio address.");
-    $("address").value = address || "";
-  }
-
-  // A link or QR code can fill in an address, but it never opens it or replaces the saved one by itself.
-  // Otherwise anyone could send a link that points this page at a fake sign-in.
-  var link = /^#labs-link=(.+)$/.exec(location.hash || ""), given = "";
-  if (link) {
-    try { given = clean(decodeURIComponent(link[1])); } catch (_e) {}
-    history.replaceState(null, "", location.pathname + location.search);
-  }
-  var known = saved();
-  if (given && given !== known) setup(bare(given), "This link wants to open the address below. Continue only if it's your own computer.");
-  else if (known) {
-    $("change").hidden = false;
-    if (get("sessionStorage", WENT)) stuck();      // he came back from the room, or it never loaded: don't bounce him again
-    else enter(known);
-  }
-
-  window.addEventListener("pageshow", function (e) { if (e.persisted) { clearTimeout(slow); stuck(); } });
-  $("talk").addEventListener("click", function () { var k = saved(); if (k) enter(k); else setup(); });
-  $("change").addEventListener("click", function () { setup(saved() === HERE ? "" : bare(saved())); });
-  $("back").addEventListener("click", function () { $("setup").hidden = true; $("home").hidden = false; });
-  $("here").addEventListener("click", function () { enter(HERE); });
-  $("form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var base = clean($("address").value);
-    if (base) return enter(base);
-    $("err").textContent = $("address").value.trim() ? "That address won't work. It should look like name.tailnet.ts.net." : "Enter the studio address first.";
-    $("err").hidden = false; $("address").focus();
-  });
+  // Opened, typed or tapped: straight in. Only the Back button stops here, so Back is never a trap.
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  window.addEventListener("pageshow", function (e) { if (e.persisted) waiting(); });
+  if (nav.type === "back_forward") waiting();
+  else if (chosen()) open(here());
+  else $("state").textContent = "Private. Only the owner's devices get in.";
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector("video").remove();
 })();
 </script>
