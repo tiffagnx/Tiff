@@ -27,7 +27,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 header{position:relative}
 .say{min-height:44px;padding:0 14px;color:var(--soft)}@media(hover:hover){.say:hover{color:var(--ink)}}
 nav{position:absolute;top:8px;right:calc(var(--gut) - 14px);display:flex}nav a{display:grid;place-items:center;text-decoration:none}
-h1{margin:0;line-height:0}h1 img{display:block;width:100%;aspect-ratio:16/7.2;max-height:78vh;object-fit:cover;object-position:50% 54%}
+/* The stage the logo is on and the first video's set run into each other: both fade where they overlap, and the video's own lights glow up behind the logo. No edge anywhere. */
+h1{position:relative;z-index:1;margin:0;line-height:0}h1 img{display:block;width:100%;aspect-ratio:16/7.2;max-height:78vh;object-fit:cover;object-position:50% 54%;-webkit-mask-image:linear-gradient(#000 58%,rgb(0 0 0/.55) 80%,transparent);mask-image:linear-gradient(#000 58%,rgb(0 0 0/.55) 80%,transparent)}
+nav{z-index:3}
 @media(max-width:620px){h1 img{aspect-ratio:1/.86;object-position:50% 40%}}
 </style>
 <header><h1><picture><source media="(max-width:620px)" srcset="top-phone.jpg"><img src="top.jpg" alt="M.U.B.S. Monsters Underneath the Bed Services" fetchpriority="high"></picture></h1><nav><a class="say" id="shop" hidden>Shop</a><button class="say" id="share" type="button">Share</button></nav></header>
@@ -40,11 +42,14 @@ h1{margin:0;line-height:0}h1 img{display:block;width:100%;aspect-ratio:16/7.2;ma
 .cap{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
 .cap b{font-weight:500}.cap span{color:var(--soft);flex:none}
 @media(hover:hover){.tile:hover img{transform:scale(1.025)}}
-#top .pic{aspect-ratio:16/8.2}
+#top{position:relative;overflow-x:clip;margin-top:clamp(-150px,-10.500vw,-58px)}
+#top .haze{position:absolute;z-index:-1;left:-8%;right:-8%;top:clamp(-330px,-21vw,-120px);height:72%;background-size:cover;background-position:50% 0;filter:blur(clamp(30px,5vw,80px)) saturate(1.4) brightness(.75);opacity:.75;-webkit-mask-image:radial-gradient(62% 90% at 50% 70%,#000 10%,transparent 80%);mask-image:radial-gradient(62% 90% at 50% 70%,#000 10%,transparent 80%)}
+#top .pic{aspect-ratio:16/8.6;background:none;--fade:linear-gradient(to bottom,transparent 0,rgb(0 0 0/.1) 5%,rgb(0 0 0/.42) 13%,rgb(0 0 0/.82) 22%,#000 31%,#000 74%,rgb(0 0 0/.5) 90%,transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 #top .pic svg{width:clamp(56px,7vw,96px)}
-#top .cap{padding-inline:var(--gut);font-size:clamp(18px,2vw,24px)}
+#top .cap{position:relative;margin-top:clamp(-66px,-4.200vw,-34px);padding:0 var(--gut);font-size:clamp(20px,2.200vw,28px);text-shadow:0 1px 16px rgb(0 0 0/.85)}#top .cap span{color:var(--ink);opacity:.8}
+#work:empty{display:none}
 main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.4vw,52px) clamp(14px,1.8vw,28px);padding:clamp(34px,5vw,76px) var(--gut) clamp(56px,8vw,110px)}
-@media(max-width:620px){main{grid-template-columns:minmax(0,1fr)}#top .pic{aspect-ratio:16/9}}
+@media(max-width:620px){main{grid-template-columns:minmax(0,1fr)}#top .pic{aspect-ratio:1/.96}#top .pic img{object-position:50% 0}}
 .tall img{object-fit:contain}.tall .pic{background:#0c0907}
 </style>
 <section id="top"></section>
@@ -55,10 +60,19 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 dialog div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px var(--gut)}
 dialog b{font-weight:500}dialog span{flex:none}
-#shut{min-height:44px;padding:0 4px 0 10px}
+#pick div{padding-top:14px}#shut{min-height:44px;padding:0 4px 0 10px}
 video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 #bad{position:absolute;inset:50% var(--gut) auto;text-align:center;margin:0}
 </style>
+<style>
+#pick[open]{grid-template-rows:auto minmax(0,1fr) auto;max-width:560px;margin:0 auto}#pick::backdrop{background:rgb(0 0 0/.8)}
+#pick h2{margin:0;font-size:22px;font-weight:500}#pick p{margin:0;padding:0 var(--gut) 14px;color:var(--soft)}
+#rows{display:block;padding:0 calc(var(--gut) - 8px);overflow-y:auto;overscroll-behavior:contain}
+#rows button{display:flex;align-items:center;gap:14px;width:100%;padding:8px;border-radius:14px;transition:opacity .15s}#rows button[aria-checked=false]{opacity:.42}#rows img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#111}#rows b{flex:1;font-weight:500}
+#rows i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}#rows i svg{width:16px;opacity:0}#rows [aria-checked=true] i{background:var(--ink);border-color:var(--ink)}#rows [aria-checked=true] i svg{opacity:1}
+#pick footer{padding:14px var(--gut) calc(18px + env(safe-area-inset-bottom))}#go{display:block;width:100%;min-height:56px;border-radius:28px;background:var(--ink);color:#000;text-align:center;font-weight:500;font-size:17px}#go:disabled{opacity:.35}
+</style>
+<dialog id="pick" aria-labelledby="pickName"><div><h2 id="pickName">What goes in the link</h2><button class="say" id="none" type="button">Clear all</button></div><div id="rows" role="group" aria-labelledby="pickName"></div><footer><button id="go" type="button">Share</button></footer></dialog>
 <dialog id="show" aria-labelledby="name"><div><b id="name"></b><span><button class="say" id="send" type="button">Share</button><button id="shut" type="button">Close</button></span></div><video id="v" controls playsinline preload="auto"></video><p id="bad" hidden>This one didn't load. Close it and tap it again.</p></dialog>
 
 <script>
@@ -67,11 +81,15 @@ video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
   const $ = id => document.getElementById(id), show = $("show"), v = $("v"), home = location.href.split(/[?#]/)[0];
   let list = {work: []}, now = null;
   try { list = await (await fetch("work.json", {cache: "no-cache"})).json(); } catch (e) { $("work").textContent = "The videos didn't load. Refresh the page."; }
-  const work = list.work, esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  // A link can carry just some of them: ?v=om.bl is On Mars and Blame It on Lindsey and nothing else. The letters are "c" in work.json. Never change one, old links use it. No "c" is fine, then it's the id.
+  const code = w => w.c || w.id, wanted = [...new Set((new URLSearchParams(location.search).get("v") || "").split(".").filter(Boolean))];
+  const some = wanted.map(c => list.work.find(w => w.c === c || w.id === c)).filter((w, i, all) => w && all.indexOf(w) === i);
+  const work = wanted.length ? some : list.work, here = some.length ? home + "?v=" + some.map(code).join(".") : home, esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const play = '<svg viewBox="0 0 48 48" fill="#fff" aria-hidden="true"><path d="M15 9.5c0-1.2 1.300-1.900 2.300-1.300l21 13.300c.9.6.9 1.900 0 2.500l-21 13.300c-1 .6-2.300-.1-2.300-1.300z"/></svg>';
   const file = (dir, w, end) => `${dir}/${encodeURIComponent(w.id)}.${end}${w.v ? "?v=" + encodeURIComponent(w.v) : ""}`;
   const tile = (w, i) => `<button class="tile ${w.tall ? "tall" : ""}" type="button" data-i="${i}" aria-label="Play ${esc(w.name)}"><span class="pic"><img src="${file("p", w, "jpg")}" alt="" ${i > 2 ? 'loading="lazy"' : ""}>${play}</span><span class="cap"><b>${esc(w.name)}</b><span>${esc(w.who || w.long)}</span></span></button>`;
-  if (work.length) { $("top").innerHTML = tile(work[0], 0); $("work").innerHTML = work.slice(1).map((w, i) => tile(w, i + 1)).join(""); }
+  if (work.length) { $("top").innerHTML = `<div class="haze" style="background-image:url('${file("p", work[0], "jpg")}')"></div>` + tile(work[0], 0); $("work").innerHTML = work.slice(1).map((w, i) => tile(w, i + 1)).join(""); }
+  else if (list.work.length) { $("work").textContent = "These videos aren't up anymore."; $("share").hidden = true; }
   if (/^https:\/\//.test(list.shop || "")) { $("shop").href = list.shop; $("shop").hidden = false; }
   const open = w => {
     now = w; $("name").textContent = w.name; $("bad").hidden = true; v.poster = file("p", w, "jpg"); v.src = file("v", w, "mp4");
@@ -86,14 +104,23 @@ video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
     } catch (e) { if (e.name === "AbortError") return; prompt("Copy this link", url); }
     setTimeout(() => b.textContent = "Share", 2000);
   };
-  $("share").onclick = e => share(e.currentTarget, "M.U.B.S.", home);
-  $("send").onclick = e => share(e.currentTarget, now.name, home + "#" + now.id);
+  // Share: tick what goes in. Somebody who was sent just a few passes on the same few.
+  const pick = $("pick"), on = new Set(work.map(w => w.id)), tick = '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg>';
+  const say = () => { const n = on.size; $("go").disabled = !n; $("go").textContent = !n ? "Tick at least one" : n === work.length ? "Share all of them" : n === 1 ? "Share this one" : `Share these ${n}`; $("none").textContent = n ? "Clear all" : "Pick all"; $("rows").querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", on.has(b.dataset.id))); };
+  $("rows").innerHTML = work.map(w => `<button type="button" role="checkbox" data-id="${esc(w.id)}"><img src="${file("p", w, "jpg")}" alt="" loading="lazy"><b>${esc(w.name)}</b><i>${tick}</i></button>`).join("");
+  $("rows").onclick = e => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.id; on.has(id) ? on.delete(id) : on.add(id); say(); };
+  $("none").onclick = () => { if (on.size) on.clear(); else work.forEach(w => on.add(w.id)); say(); };
+  $("go").onclick = async e => { const some = work.filter(w => on.has(w.id)), b = e.currentTarget; await share(b, some.length === 1 ? some[0].name : "M.U.B.S.", some.length === work.length ? here : home + "?v=" + some.map(code).join(".")); setTimeout(say, 2100); };
+  pick.addEventListener("click", e => { if (e.target === pick) pick.close(); });
+  $("share").onclick = e => { if (some.length || work.length < 2) return share(e.currentTarget, "M.U.B.S.", here); say(); pick.showModal(); };
+  $("send").onclick = e => share(e.currentTarget, now.name, here + "#" + now.id);
   const shut = () => { if (show.open) show.close(); };
   $("shut").onclick = shut;
-  show.addEventListener("close", () => { v.pause(); v.removeAttribute("src"); v.load(); history.replaceState(null, "", home); });
+  show.addEventListener("close", () => { v.pause(); v.removeAttribute("src"); v.load(); history.replaceState(null, "", here); });
   v.addEventListener("error", () => { if (v.getAttribute("src")) $("bad").hidden = false; });
   v.addEventListener("ended", shut);
   const asked = work.find(w => "#" + w.id === location.hash); if (asked) open(asked);
+  if (location.hash === "#share" && !some.length) { history.replaceState(null, "", here); $("share").click(); }
 })();
 </script>
 </body>

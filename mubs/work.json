@@ -5,62 +5,72 @@
    "id": "you-cant-save-me",
    "name": "You Can't Save Me",
    "who": "",
-   "long": "2:17"
+   "long": "2:17",
+   "c": "yc"
   },
   {
    "id": "that-part",
    "name": "That Part",
    "who": "Tiffany4Breakfast",
-   "long": "1:58"
+   "long": "1:58",
+   "c": "tp"
   },
   {
    "id": "mother",
    "name": "Mother",
    "who": "BANX$",
-   "long": "2:01"
+   "long": "2:01",
+   "c": "mo"
   },
   {
    "id": "on-mars",
    "name": "On Mars",
    "who": "",
-   "long": "1:46"
+   "long": "1:46",
+   "c": "om"
   },
   {
    "id": "blame-it-on-lindsey",
    "name": "Blame It on Lindsey",
    "who": "",
-   "long": "2:57"
+   "long": "2:57",
+   "c": "bl"
   },
   {
    "id": "i-prayed-for-this",
    "name": "I Prayed for This",
    "who": "BANX$",
-   "long": "2:36"
+   "long": "2:36",
+   "c": "ip"
   },
   {
    "id": "picture-of-you",
    "name": "Picture of You",
    "who": "",
-   "long": "2:16"
+   "long": "2:16",
+   "c": "py"
   },
   {
    "id": "callin",
    "name": "Callin",
    "who": "",
-   "long": "2:12"
+   "long": "2:12",
+   "c": "ca"
   },
   {
    "id": "clear-stones-christmas",
    "name": "Clear Stones, Christmas",
    "who": "Commercial",
-   "long": "0:25"
+   "long": "0:25",
+   "c": "cx"
   },
   {
    "id": "clear-stones",
    "name": "Clear Stones",
    "who": "Commercial",
    "long": "0:25",
-   "tall": true
+   "tall": true,
+   "c": "cs"
   }
  ]
 }
