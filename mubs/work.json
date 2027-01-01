@@ -10,6 +10,13 @@
    "tall": true
   },
   {
+   "id": "1-way",
+   "name": "1 WAY",
+   "who": "",
+   "long": "1:11",
+   "c": "1w"
+  },
+  {
    "id": "dead-already-dead",
    "name": "Dead Already Dead",
    "who": "",
